@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+body {
+  @apply m-0 bg-slate-50 text-slate-800 antialiased;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.nav-item {
+  @apply rounded-md px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900;
+}
+
+.nav-item.active {
+  @apply bg-slate-900 text-white hover:bg-slate-900 hover:text-white;
+}
