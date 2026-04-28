@@ -8,6 +8,7 @@ import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import OrdersPage from "./pages/OrdersPage";
 import RegisterPage from "./pages/RegisterPage";
+import CheckoutPage from "./pages/CheckoutPage";
 import { getCart, getCurrentUser } from "./services/api";
 
 function App() {
@@ -69,9 +70,15 @@ function App() {
               path="/cart"
               element={
                 <CartPage
-                  isAuthenticated={true}
+                  isAuthenticated={isAuthenticated}
                   refreshCartCount={refreshCartCount}
                 />
+              }
+            />
+            <Route
+              path="/checkout"
+              element={
+                <CheckoutPage isAuthenticated={isAuthenticated} refreshCartCount={refreshCartCount} />
               }
             />
             <Route path="/orders" element={<OrdersPage isAuthenticated={isAuthenticated} />} />

@@ -23,5 +23,6 @@ export const addToCart = (payload) => API.post("/api/cart/add", payload);
 export const removeCartItem = (payload) => API.post("/api/cart/remove", payload);
 export const getCart = () => API.get("/api/cart");
 
-export const placeOrder = () => API.post("/api/orders/place");
+export const placeOrder = (shippingPayload) => API.post("/api/orders/place", shippingPayload);
 export const getOrders = () => API.get("/api/orders");
+export const cancelOrder = (orderId) => API.patch(`/api/orders/${orderId}/cancel`);

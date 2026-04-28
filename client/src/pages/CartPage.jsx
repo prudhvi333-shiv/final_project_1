@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { getCart, placeOrder, removeCartItem } from "../services/api";
+import { getCart, removeCartItem } from "../services/api";
 
 const buildMatchedSvgDataUri = (name) => {
   const safeName = String(name || "Cart Item").slice(0, 32);
@@ -13,7 +14,7 @@ const buildMatchedSvgDataUri = (name) => {
     </linearGradient>
   </defs>
   <rect width="1200" height="900" fill="url(#g)"/>
-  <text x="80" y="220" fill="rgba(255,255,255,0.85)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" letter-spacing="6">
+  <text x="80" y="220" fill="jrgba(255, 255, 255, 0.85)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" letter-spacing="6">
     HANDLOOM STORE
   </text>
   <text x="80" y="420" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="72" font-weight="700">
@@ -52,19 +53,6 @@ function CartPage({ isAuthenticated, refreshCartCount }) {
     (sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0),
     0
   );
-
-  const handlePlaceOrder = async () => {
-    try {
-      await placeOrder();
-      setSuccessMessage("Order placed successfully");
-      setErrorMessage("");
-      loadCart();
-      refreshCartCount();
-    } catch (error) {
-      setErrorMessage(error.response?.data?.message || "Failed to place order");
-      setSuccessMessage("");
-    }
-  };
 
   const handleRemoveItem = async (productId) => {
     try {
@@ -119,13 +107,25 @@ function CartPage({ isAuthenticated, refreshCartCount }) {
         )}
       </div>
       <h4 className="text-xl font-bold text-emerald-700">Total: Rs. {total || 0}</h4>
-      <button
-        className="rounded-md bg-emerald-600 px-5 py-2 font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-300"
-        onClick={handlePlaceOrder}
-        disabled={!cart.length}
-      >
-        Place Order
-      </button>
+      {isAuthenticated ? (
+        <Link
+          to="/checkout"
+          className={`inline-block rounded-md px-5 py-2 font-semibold text-white transition ${
+            cart.length
+              ? "bg-emerald-600 hover:bg-emerald-500"
+              : "cursor-not-allowed bg-slate-300 pointer-events-none"
+          }`}
+        >
+          Proceed to checkout
+        </Link>
+      ) : (
+        <p className="text-slate-600">
+          <Link to="/login" className="font-semibold text-emerald-700 underline">
+            Log in
+          </Link>{" "}
+          to proceed to checkout.
+        </p>
+      )}
     </section>
   );
 }
